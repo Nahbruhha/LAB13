@@ -19,3 +19,31 @@ int main(){
     cout << "Min = " << B[5];
     return 0;
 }
+void stat(const double data[],int n,double B[]){
+    double sum = 0;
+    double max = data[0];
+    double min = data[0];
+    double product = 1.0;
+    double sumInv = 0;
+    
+    for(int i = 0;i<n;i++){
+        if(data[i]>max) max = data[i];
+        if(data[i]<min) min = data[i];
+        
+        sumInv += 1.0/data[i];
+        sum += data[i];
+        product *= data[i]; 
+        }
+    B[0] = sum/n;
+    
+    double sumSD = 0;
+    for(int i = 0;i<n;i++){
+        sumSD += pow(data[i]-B[0],2);
+        }
+        
+        B[1] = sqrt(sumSD / n);
+        B[2] = pow(product,1.0/n);
+        B[3] = n/sumInv;
+        B[4] = max;
+        B[5] = min;
+        }
